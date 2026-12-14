@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Germany Daily &mdash; December 14, 2026</title>
+  <style>
+    /* ─── Fonts ─── */
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap');
+
+    /* ─── Variables ─── */
+    :root {
+      --ink:       #1c1c1c;
+      --ink-soft:  #3d3d3d;
+      --ink-faint: #767676;
+      --paper:     #faf7f2;
+      --paper-warm:#f2ede4;
+      --gold:      #b8860b;
+      --gold-light:#d4a843;
+      --rule:      #1c1c1c;
+      --rule-thin: #c8bfa8;
+      --red-flag:  #9b1c1c;
+    }
+
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--gold); }
+
+    /* ─── Top ribbon ─── */
+    .top-ribbon {
+      background: var(--ink);
+      color: #aaa;
+      font-family: 'Source Sans 3', Arial, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      padding: 0.45rem 2rem;
+    }
+    .top-ribbon span { color: #ccc; }
+
+    /* ─── Masthead ─── */
+    .masthead {
+      background: var(--paper);
+      border-top: 4px solid var(--ink);
+      border-bottom: 1px solid var(--rule-thin);
+      text-align: center;
+      padding: 2rem 1rem 1.4rem;
+      position: relative;
+    }
+    .masthead::after {
+      content: '';
+      display: block;
+      height: 3px;
+      background: linear-gradient(to right, transparent, var(--ink) 20%, var(--ink) 80%, transparent);
+      margin-top: 1.4rem;
+    }
+    .masthead .flag-line {
+      font-size: 1.4rem;
+      letter-spacing: 0.4rem;
+      margin-bottom: 0.5rem;
+      color: var(--ink-faint);
+    }
+    .masthead h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+    .masthead .edition-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 0.7rem;
+      font-family: 'Source Sans 3', Arial, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .masthead .edition-bar .dot { color: var(--rule-thin); }
+    .masthead .tagline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-top: 0.3rem;
+    }
+
+    /* ─── Section nav bar ─── */
+    .section-nav {
+      background: var(--ink);
+      padding: 0 1rem;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .section-nav a {
+      display: inline-block;
+      color: #ccc;
+      font-family: 'Source Sans 3', Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.6rem 1rem;
+      border-right: 1px solid #333;
+      transition: color 0.15s, background 0.15s;
+    }
+    .section-nav a:first-child { border-left: 1px solid #333; }
+    .section-nav a:hover { color: #fff; background: #333; }
+
+    /* ─── Page wrapper ─── */
+    .page { max-width: 1280px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+    /* ─── Section block ─── */
+    .section-block { margin-bottom: 3rem; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      border-top: 3px double var(--ink);
+      padding-top: 0.5rem;
+      margin-bottom: 1.4rem;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .section-header .rule-line {
+      flex: 1;
+      height: 1px;
+      background: var(--rule-thin);
+      align-self: center;
+    }
+    .section-header .item-count {
+      font-family: 'Source Sans 3', Arial, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      white-space: nowrap;
+    }
+
+    /* ─── Article grid ─── */
+    .articles-grid {
+      display: grid;
+      gap: 0;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Lead story (first card) gets 2 columns × full height */
+    .articles-grid .article-card:first-child {
+      grid-column: span 2;
+      border-right: 1px solid var(--rule-thin);
+    }
+
+    /* ─── Article card ─── */
+    .article-card {
+      padding: 1.1rem 1.3rem 1rem;
+      border-top: 1px solid var(--rule-thin);
+      border-right: 1px solid var(--rule-thin);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    /* remove right border on last in each row */
+    .article-card:last-child { border-right: none; }
+
+    /* Germany badge */
+    .article-card.germany-priority::before {
+      content: 'GERMANY';
+      font-family: 'Source Sans 3', Arial, sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #fff;
+      background: var(--red-flag);
+      padding: 0.15rem 0.45rem;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      align-self: flex-start;
+    }
+
+    .article-card .source-label {
+      font-family: 'Source Sans 3', Arial, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .article-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    /* Lead story title bigger */
+    .articles-grid .article-card:first-child h3 {
+      font-size: 1.55rem;
+      line-height: 1.25;
+    }
+
+    .article-card .blurb {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--ink-soft);
+      flex-grow: 1;
+      margin-bottom: 0.8rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .articles-grid .article-card:first-child .blurb {
+      -webkit-line-clamp: 7;
+      font-size: 0.95rem;
+    }
+
+    .article-card .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--rule-thin);
+      padding-top: 0.5rem;
+      margin-top: auto;
+      gap: 0.5rem;
+    }
+    .article-card .pub-time {
+      font-family: 'Source Sans 3', Arial, sans-serif;
+      font-size: 0.68rem;
+      color: var(--ink-faint);
+      white-space: nowrap;
+    }
+    .article-card .read-more {
+      font-family: 'Source Sans 3', Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 1px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .article-card .read-more:hover { color: var(--gold); }
+
+    /* Hover lift */
+    .article-card {
+      transition: background 0.15s;
+    }
+    .article-card:hover { background: var(--paper-warm); }
+
+    /* ─── No items ─── */
+    .no-items {
+      font-style: italic;
+      color: var(--ink-faint);
+      font-size: 0.9rem;
+      padding: 1rem 0;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      border-top: 3px double var(--ink);
+      padding: 2rem 1.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: start;
+    }
+    footer .footer-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+    footer p {
+      font-family: 'Source Sans 3', Arial, sans-serif;
+      font-size: 0.75rem;
+      color: var(--ink-faint);
+      line-height: 1.7;
+    }
+    footer .sources {
+      text-align: right;
+      font-family: 'Source Sans 3', Arial, sans-serif;
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+      line-height: 1.8;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 900px) {
+      .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .articles-grid .article-card:first-child {
+        grid-column: span 2;
+      }
+    }
+    @media (max-width: 560px) {
+      .articles-grid {
+        grid-template-columns: 1fr;
+      }
+      .articles-grid .article-card:first-child {
+        grid-column: span 1;
+      }
+      .article-card { border-right: none; }
+      .top-ribbon { justify-content: center; }
+      .top-ribbon .hide-mobile { display: none; }
+      footer { grid-template-columns: 1fr; }
+      footer .sources { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top ribbon -->
+  <div class="top-ribbon">
+    <span>December 14, 2026</span>
+    <span class="hide-mobile">English-language news from Germany</span>
+    <span>63 stories &middot; 4 sources</span>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="flag-line">&#127465;&#127466;</div>
+    <h1>Germany Daily</h1>
+    <div class="tagline">German news in English &mdash; for immigrants &amp; expats</div>
+    <div class="edition-bar">
+      <span>Thursday Edition</span>
+      <span class="dot">&bull;</span>
+      <span>December 14, 2026</span>
+      <span class="dot">&bull;</span>
+      <span>Vol. 1</span>
+    </div>
+  </header>
+
+  <!-- Section nav -->
+  <nav class="section-nav">
+    
+    <a href="#section-1">Politics &amp; Government</a>
+    
+    <a href="#section-2">Economy &amp; Business</a>
+    
+    <a href="#section-3">Society &amp; Immigration</a>
+    
+    <a href="#section-4">Sports</a>
+    
+    <a href="#section-5">Education &amp; Science</a>
+    
+    <a href="#section-6">Culture &amp; Entertainment</a>
+    
+    <a href="#section-7">Local &amp; Regional</a>
+    
+    <a href="#section-8">General News</a>
+    
+  </nav>
+
+  <!-- Main content -->
+  <main class="page">
+    
+    <section class="section-block" id="section-1">
+      <div class="section-header">
+        <h2>Politics &amp; Government</h2>
+        <div class="rule-line"></div>
+        <span class="item-count">8 articles</span>
+      </div>
+
+      
+      <div class="articles-grid">
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>G20: Germany&#39;s Merz confronts Russia&#39;s Lavrov over &#39;pointless&#39; war</h3>
+          
+          <p class="blurb">Following a remote address by Russia&#39;s President Vladimir Putin at G20, German Chancellor Friedrich Merz said 700,000 Russian soldiers have been killed and Moscow needed to &#34;stop&#34; before talks start. DW has the latest.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 20:58</span>
+            <a class="read-more" href="https://www.dw.com/en/g20-germany-s-merz-confronts-russia-s-lavrov-over-pointless-war/live-80214236?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>US midterms in charts: Democrats win, Republicans take last two seats</h3>
+          
+          <p class="blurb">Republicans have won the last two midterm races in Louisiana, where votes were still being counted. But Democrats won clear majorities in both the House and Senate. Check out DW&#39;s data analysis of the election results.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 18:40</span>
+            <a class="read-more" href="https://www.dw.com/en/us-midterms-in-charts-democrats-win-republicans-take-last-two-seats/a-79841886?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (Germany)</div>
+          <h3>Manuela Schwesig: Can she rebuild Germany&#39;s battered SPD?</h3>
+          
+          <p class="blurb">Manuela Schwesig is expected to take over as leader of the center-left Social Democratic Party (SPD) in January. She could give the party new momentum and make life difficult for German Chancellor Friedrich Merz.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 17:35</span>
+            <a class="read-more" href="https://www.dw.com/en/manuela-schwesig-can-she-rebuild-germany-s-battered-spd/a-80222005?maca=en-rss-en-ger-1023-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>EU targets Iranian unit over French supermarket hacks</h3>
+          
+          <p class="blurb">French supermarkets had to throw away perishable food after cyberattacks sent fridge and freezer temperatures rising. The EU says an Iranian unit was behind the attacks and has imposed sanctions on it and three officials</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 14:24</span>
+            <a class="read-more" href="https://www.dw.com/en/eu-targets-iranian-unit-over-french-supermarket-hacks/a-80220810?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">The Local Germany</div>
+          <h3>EU to extend instant euro payment rules to more countries in 2027</h3>
+          
+          <p class="blurb">From 2027, EU rules on instant bank payments will extend to the six EU countries that haven’t adopted the euro – Czechia, Denmark, Hungary, Poland, Romania, and Sweden.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 12:22</span>
+            <a class="read-more" href="https://www.thelocal.de/20261214/eu-to-extend-instant-euro-payment-rules-to-more-countries-in-2027" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">The Local Germany</div>
+          <h3>Driving in Germany: What happened to EU&#39;s new law on licences for over 65s?</h3>
+          
+          <p class="blurb">New EU driving licence rules may bring changes for drivers in Germany aged 65 and over – here&#39;s the latest on the new law, and how it could be adopted in Germany.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 11:54</span>
+            <a class="read-more" href="https://www.thelocal.de/20261214/driving-in-germany-what-happened-to-eus-new-law-on-licences-for-over-65s" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>UK blames Russia for energy sector cyberattack, sanctions spy unit</h3>
+          
+          <p class="blurb">A cyberattack on Britain&#39;s energy sector has been traced by UK officials to a Russian unit also blamed for targeting Poland&#39;s power grid. The UK has imposed sanctions ahead of a G20 summit Putin is expected to join.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 08:50</span>
+            <a class="read-more" href="https://www.dw.com/en/uk-blames-russia-for-energy-sector-cyberattack-sanctions-spy-unit/a-80215510?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">The Local Germany</div>
+          <h3>Today in Germany: A roundup of the latest news on Monday</h3>
+          
+          <p class="blurb">Two dead and 27 injured as Flixbus overturns in north-east Germany, AfD protests draw tens of thousands after Saxony-Anhalt election, Meta outages hit Whatsapp, Instagram and Facebook users and more news on Monday, December 14th.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 07:36</span>
+            <a class="read-more" href="https://www.thelocal.de/20261214/today-in-germany-a-roundup-of-the-latest-news-on-monday-150" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+      </div>
+      
+    </section>
+    
+    <section class="section-block" id="section-2">
+      <div class="section-header">
+        <h2>Economy &amp; Business</h2>
+        <div class="rule-line"></div>
+        <span class="item-count">8 articles</span>
+      </div>
+
+      
+      <div class="articles-grid">
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>India&#39;s young traders are betting on quick money, big risks</h3>
+          
+          <p class="blurb">As more young Indians enter the high-risk derivatives market, many are learning the cost of trading the hard way.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 14:30</span>
+            <a class="read-more" href="https://www.dw.com/en/india-s-young-traders-are-betting-on-quick-money-big-risks/a-80220044?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Serbia: Is the Balkans&#39; arms powerhouse in trouble?</h3>
+          
+          <p class="blurb">The deadly blasts at an explosives plant near Belgrade have shaken Serbia&#39;s defense industry, the largest in the Western Balkans. How important is the sector at home and abroad?</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 12, 19:03</span>
+            <a class="read-more" href="https://www.dw.com/en/serbia-is-the-balkans-arms-powerhouse-in-trouble/a-80210125?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>How China&#39;s WTO membership changed global trade forever</h3>
+          
+          <p class="blurb">The shockwaves from China joining the World Trade Organization are still reshaping the global economy after 25 years. Was membership a huge error by the West, or have the benefits outweighed the costs?</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 10, 10:25</span>
+            <a class="read-more" href="https://www.dw.com/en/how-china-s-wto-membership-changed-global-trade-forever/a-80165637?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>G20 summit: Can it overcome growing geopolitical divisions?</h3>
+          
+          <p class="blurb">As trade disputes and geopolitical tensions deepen, experts say the G20 remains vital for global economic cooperation. But can leaders deliver meaningful results?</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 09, 11:26</span>
+            <a class="read-more" href="https://www.dw.com/en/g20-summit-can-it-overcome-growing-geopolitical-divisions/a-80174194?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Soaring prices: Can central banks bring inflation under control?</h3>
+          
+          <p class="blurb">Inflation in the eurozone and the United States has remained high, forcing the European Central Bank and the Federal Reserve to balance efforts to bring it back to target without slowing economic growth.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 08, 10:52</span>
+            <a class="read-more" href="https://www.dw.com/en/soaring-prices-can-central-banks-bring-inflation-under-control/a-80154260?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>German car industry lags in international comparison</h3>
+          
+          <p class="blurb">Key German carmakers turned in losses in the third quarter, while international rivals have posted revenue rises, an analysis shows. The industry is facing a multitude of challenges, particularly from China.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 06, 11:56</span>
+            <a class="read-more" href="https://www.dw.com/en/german-car-industry-lags-in-international-comparison/a-80152383?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>AI to create and destroy millions of jobs by 2032, says WEF</h3>
+          
+          <p class="blurb">The World Economic Forum says employers expect 217 million jobs to be created and 128 million displaced by 2032, with AI driving much of the change and increasing demand for new skills.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 03, 17:16</span>
+            <a class="read-more" href="https://www.dw.com/en/ai-to-create-and-destroy-millions-of-jobs-by-2032-says-wef/a-80133077?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>US green energy booms, defying Trump rollbacks</h3>
+          
+          <p class="blurb">Despite the Trump administration&#39;s efforts to wind back solar and wind energy, an oil crisis and rush to cash in on tax credits have helped renewables outpace fossil fuels — for now.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 01, 10:41</span>
+            <a class="read-more" href="https://www.dw.com/en/us-green-energy-booms-defying-trump-rollbacks/a-79998622?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+      </div>
+      
+    </section>
+    
+    <section class="section-block" id="section-3">
+      <div class="section-header">
+        <h2>Society &amp; Immigration</h2>
+        <div class="rule-line"></div>
+        <span class="item-count">8 articles</span>
+      </div>
+
+      
+      <div class="articles-grid">
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">The Local Germany</div>
+          <h3>The planned changes to immigration and citizenship in Germany in 2027</h3>
+          
+          <p class="blurb">From higher Blue Card salary requirements and cuts to migrant counselling to a fresh push to tighten citizenship rules, here are the immigration changes foreign residents in Germany can expect in 2027.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 15:45</span>
+            <a class="read-more" href="https://www.thelocal.de/20261214/the-planned-changes-to-immigration-and-citizenship-in-germany-in-2027" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>When dialogue takes courage: DW in Tanzania</h3>
+          
+          <p class="blurb">DW and Star TV have launched a new format to bring together different views while supporting and encouraging free speech. &#34;Convince Me&#34; explores how compromise and understanding can actually emerge from disagreement.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 15:12</span>
+            <a class="read-more" href="https://www.dw.com/en/when-dialogue-takes-courage-dw-in-tanzania/a-80198269?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">The Local Germany</div>
+          <h3>Health insurance costs to fall for nearly 5 million in Germany in 2027</h3>
+          
+          <p class="blurb">Germany&#39;s major public health insurance funds recently announced they would not be raising patients&#39; contribution rates at the start of the coming year. Now eleven funds are said to be reducing rates from January 1st.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 09:30</span>
+            <a class="read-more" href="https://www.thelocal.de/20261214/health-insurance-costs-to-fall-for-nearly-5-million-in-germany-in-2027" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>FIFA Women&#39;s World Cup draw: USA face Sweden rematch</h3>
+          
+          <p class="blurb">The United States have a chance for revenge against Sweden while holders Spain will play debutants Malawi. Hosts Brazil face an intriguing tie against North Korea and Germany face a challenge against Norway.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 11, 18:36</span>
+            <a class="read-more" href="https://www.dw.com/en/fifa-women-s-world-cup-draw-usa-face-sweden-rematch/a-80205098?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>President Steinmeier&#39;s Middle East farewell tour: A focus on diplomacy</h3>
+          
+          <p class="blurb">As Frank-Walter Steinmeier prepares to leave office in 2027, his final trip to the Middle East can be read as a great symbol for his long career. His message was that trust-building and rule of law must be pursued.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 08, 18:16</span>
+            <a class="read-more" href="https://www.dw.com/en/president-steinmeier-s-middle-east-farewell-tour-a-focus-on-diplomacy/a-80172365?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Some scientists have linked tear gas to reproduction issues</h3>
+          
+          <p class="blurb">Cramps, bleeding, even miscarriages: That is what respondents to a French survey described after being exposed to police tear gas. Is the harm caused by tear gas underestimated? And should it be banned?</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 06, 16:03</span>
+            <a class="read-more" href="https://www.dw.com/en/some-scientists-have-linked-tear-gas-to-reproduction-issues/a-80151025?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Armenia&#39;s draft equality law leaves queer citizens skeptical</h3>
+          
+          <p class="blurb">Armenia’s draft equality law includes sexual orientation for the first time. While PM Pashinyan says it aims to curb EU asylum claims, queer Armenians warn that without enforcement, little will change.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 05, 14:44</span>
+            <a class="read-more" href="https://www.dw.com/en/armenia-s-draft-equality-law-leaves-queer-citizens-skeptical/a-80135231?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Christine Lagarde elected to head WEF in Davos, as ECB stint wraps up</h3>
+          
+          <p class="blurb">The World Economic Forum has announced Christine Lagarde as its choice to head the group, if her current employer, the ECB, agrees. The lawyer-turned-politician has often ranked among the world&#39;s most powerful women.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 04, 20:03</span>
+            <a class="read-more" href="https://www.dw.com/en/christine-lagarde-elected-to-head-wef-in-davos-as-ecb-stint-wraps-up/a-80146521?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+      </div>
+      
+    </section>
+    
+    <section class="section-block" id="section-4">
+      <div class="section-header">
+        <h2>Sports</h2>
+        <div class="rule-line"></div>
+        <span class="item-count">8 articles</span>
+      </div>
+
+      
+      <div class="articles-grid">
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>EU sanctions bar Russia&#39;s flag and anthem at sports events</h3>
+          
+          <p class="blurb">​​​​​​New EU sanctions don&#39;t rule out Russia&#39;s participation in the Men’s Ice Hockey Championship in Germany. But a Russian team couldn&#39;t compete under its flag or other national symbols.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 16:31</span>
+            <a class="read-more" href="https://www.dw.com/en/eu-sanctions-bar-russia-s-flag-and-anthem-at-sports-events/a-80220089?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Sindarov wins World Chess Championship</h3>
+          
+          <p class="blurb">A hard-fought draw in the 13th game was all it took to clinch the title for the Uzbek player. Now, Sindarov has his sights set on climbing the world chess rankings.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 11, 14:55</span>
+            <a class="read-more" href="https://www.dw.com/en/sindarov-wins-world-chess-championship/a-80200124?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Nazis in video games: What they can teach us about history</h3>
+          
+          <p class="blurb">Nazis are common villains in video games. They require little explanation and give players a clear enemy. But some games take a more nuanced approach to exploring the Nazi era.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 11, 14:04</span>
+            <a class="read-more" href="https://www.dw.com/en/nazis-in-video-games-what-they-can-teach-us-about-history/a-80132979?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Women&#39;s football: Study finds 1 in 5 players unpaid for country</h3>
+          
+          <p class="blurb">As FIFA gears up for the draw for next year&#39;s Women&#39;s World Cup, a survey shows that the vast majority of players remain unhappy about their pay and conditions, particularly at international tournaments.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 10, 12:23</span>
+            <a class="read-more" href="https://www.dw.com/en/women-s-football-study-finds-1-in-5-players-unpaid-for-country/a-80188745?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Bayern Munich reeling as problems pile up</h3>
+          
+          <p class="blurb">Bayern Munich are used to breaking records but a shock Champions League defeat saw them rack up a number of unwanted milestones. That is far from the only concern for the serial German champions.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 09, 14:34</span>
+            <a class="read-more" href="https://www.dw.com/en/bayern-munich-reeling-as-problems-pile-up/a-80180411?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Ethiopian athlete, 20, dies with husband named as suspect</h3>
+          
+          <p class="blurb">Steeplechaser Frehiwot Gesese has died at the age of 20 with her husband a suspect in the case. Gesese&#39;s death comes amid increasing concern over the killing of female athletes in East Africa in recent years.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 08, 12:10</span>
+            <a class="read-more" href="https://www.dw.com/en/ethiopian-athlete-20-dies-with-husband-named-as-suspect/a-80166772?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Chess reinvents itself — but at what cost?</h3>
+          
+          <p class="blurb">The 2026 World Chess Championship is held in a Geneva library — but chess has bigger ambitions. With half a million peak viewers and faster formats ahead, FIDE is racing to make the ancient game click online.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 04, 13:10</span>
+            <a class="read-more" href="https://www.dw.com/en/chess-reinvents-itself-but-at-what-cost/a-80141613?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Germany&#39;s energy transition boosted by first electricity highway</h3>
+          
+          <p class="blurb">To reach its renewable energy goals, Germany needs to transfer green electricity from the windy north to the industrial south. The country&#39;s first electricity highway aims to energize that energy transition.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 04, 12:43</span>
+            <a class="read-more" href="https://www.dw.com/en/germany-s-energy-transition-boosted-by-first-electricity-highway/a-80138835?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+      </div>
+      
+    </section>
+    
+    <section class="section-block" id="section-5">
+      <div class="section-header">
+        <h2>Education &amp; Science</h2>
+        <div class="rule-line"></div>
+        <span class="item-count">8 articles</span>
+      </div>
+
+      
+      <div class="articles-grid">
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Brazil: Indigenous Amazonian leader Raoni Metuktire dies</h3>
+          
+          <p class="blurb">The Amazonian leader resisted deforestation and encroachment on indigenous lands, violently at times. Environmentalists, filmmakers and pop stars like Sting were drawn to his cause. He was thought to be 94 years old.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 21:34</span>
+            <a class="read-more" href="https://www.dw.com/en/brazil-indigenous-amazonian-leader-raoni-metuktire-dies/a-80224308?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>ECB presents new euro banknotes</h3>
+          
+          <p class="blurb">The European Central Bank has unveiled the winning design for its future banknotes. The ECB says the new notes will be harder to counterfeit, more environmentally friendly and easier for the seeing impaired to recognize.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 19:24</span>
+            <a class="read-more" href="https://www.dw.com/en/ecb-presents-new-euro-banknotes/a-80224077?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Russia confirms three Christmas and New Year ceasefires in Ukraine</h3>
+          
+          <p class="blurb">Russia&#39;s military has said it will pause its invasion of Ukraine during the Christmas and New Year holidays. Moscow&#39;s campaign is approaching its fifth year, with no end in sight as it flounders on the battlefield.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 16:26</span>
+            <a class="read-more" href="https://www.dw.com/en/russia-confirms-three-christmas-and-new-year-ceasefires-in-ukraine/a-80222328?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Gunmen kill 2 workers conducting polio vaccine campaign in Pakistan</h3>
+          
+          <p class="blurb">The attack was the second since the vaccination campaign kicked off. Misinformation around polio is common in rural Pakistan, where Islamist militants falsely claim the vaccine aims to sterilize Muslims.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 12:43</span>
+            <a class="read-more" href="https://www.dw.com/en/gunmen-kill-2-workers-conducting-polio-vaccine-campaign-in-pakistan/a-80219409?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Nigeria records over 15,000 conflict deaths, only Ukraine more</h3>
+          
+          <p class="blurb">From Islamist insurgencies to mass kidnappings, Nigeria faces several security crises at once, and has seen over 15,000 deaths from conflict this last year.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 12:25</span>
+            <a class="read-more" href="https://www.dw.com/en/nigeria-records-over-15-000-conflict-deaths-only-ukraine-more/a-80218668?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Deadly earthquake jolts northwest China</h3>
+          
+          <p class="blurb">Snow and blocked roads slow rescue efforts as dozens remain trapped and temperatures stay below freezing. Local authorities put the magnitude at 5.8.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 06:01</span>
+            <a class="read-more" href="https://www.dw.com/en/deadly-earthquake-jolts-northwest-china/a-80214901?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (Germany)</div>
+          <h3>How Germany&#39;s strict organ donation rules leave patients waiting</h3>
+          
+          <p class="blurb">Why does Germany prohibit organ donation after circulatory death? Countries like the UK, Italy, France and Spain allow it, resulting in higher organ donation rates.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 05:25</span>
+            <a class="read-more" href="https://www.dw.com/en/how-germany-s-strict-organ-donation-rules-leave-patients-waiting/a-80210147?maca=en-rss-en-ger-1023-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Ukrainian steel town in dire straits as Russia&#39;s war grinds on</h3>
+          
+          <p class="blurb">Kryvyi Rih was once an industrial powerhouse, but key production sites are shutting down as Russia&#39;s attacks continue. What does this mean for the city&#39;s residents?</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 13, 06:48</span>
+            <a class="read-more" href="https://www.dw.com/en/ukrainian-steel-town-in-dire-straits-as-russia-s-war-grinds-on/a-80193361?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+      </div>
+      
+    </section>
+    
+    <section class="section-block" id="section-6">
+      <div class="section-header">
+        <h2>Culture &amp; Entertainment</h2>
+        <div class="rule-line"></div>
+        <span class="item-count">8 articles</span>
+      </div>
+
+      
+      <div class="articles-grid">
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Guggenheim Abu Dhabi opens after two decades in the making</h3>
+          
+          <p class="blurb">Announced 20 years ago, the long-delayed museum designed by Frank Gehry finally opens. It is part of the Emirates&#39; push to change its conservative image.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 10, 13:41</span>
+            <a class="read-more" href="https://www.dw.com/en/guggenheim-abu-dhabi-opens-after-two-decades-in-the-making/a-80178826?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Far-right AfD threatens to cut funding for &#39;modern-thinking&#39; culture</h3>
+          
+          <p class="blurb">The AfD has become the first far-right party to lead a German state since WWII. Their cultural program targets, among others, Bauhaus, Holocaust remembrance culture and diversity in theater.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 09, 09:22</span>
+            <a class="read-more" href="https://www.dw.com/en/far-right-afd-threatens-to-cut-funding-for-modern-thinking-culture/a-78071511?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (Germany)</div>
+          <h3>Ulay: From art heist to performance art</h3>
+          
+          <p class="blurb">From painting theft to overt nudity with Marina Abramović, the late performance artist takes center stage at Berlin’s Neue Nationalgalerie. The exhibition explores how his work blurred boundaries.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Nov 30, 15:57</span>
+            <a class="read-more" href="https://www.dw.com/en/ulay-from-art-heist-to-performance-art/a-80100012?maca=en-rss-en-ger-1023-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Kanal-Centre Pompidou, Brussels&#39; most anticipated new art museum, opens its doors</h3>
+          
+          <p class="blurb">A major addition to Europe&#39;s cultural scene: Kanal-Centre Pompidou, the new contemporary art museum in a former Citroen factory complex, is celebrating its opening with a free, nonstop weekend program.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Nov 27, 16:15</span>
+            <a class="read-more" href="https://www.dw.com/en/kanal-centre-pompidou-brussels-most-anticipated-new-art-museum-opens-its-doors/a-80001444?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (Culture)</div>
+          <h3>Saudi pop music is thriving — but for the right reasons?</h3>
+          
+          <p class="blurb">As part of Vision 2030, Saudi Arabia&#39;s music scene has evolved hugely thanks to state funding and support. Local musicians and DJs are optimistic. But are they actually just helping prop up an authoritarian state?</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Nov 26, 17:37</span>
+            <a class="read-more" href="https://www.dw.com/en/saudi-pop-music-is-thriving-but-for-the-right-reasons/a-80036013?maca=en-rss-en-cul-2090-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>German directors&#39; doc on stolen film wins International Emmy Award</h3>
+          
+          <p class="blurb">Two German film students confronted the American who won festival prizes with their animated movie. &#34;The Talented Mr. F,&#34; their documentary on their fight against plagiarism, is now in the spotlight.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Nov 24, 09:41</span>
+            <a class="read-more" href="https://www.dw.com/en/german-directors-doc-on-stolen-film-wins-international-emmy-award/a-76103455?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>NASA&#39;s Voyager 1 reaches a light-day away from Earth</h3>
+          
+          <p class="blurb">When just saying &#39;hello&#39; takes a two-day round trip, you&#39;re a light-day, or 26 billion kilometers, from Earth. Only one human-made object has ever traveled that far — and its journey into interstellar space continues.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Nov 16, 17:24</span>
+            <a class="read-more" href="https://www.dw.com/en/nasa-s-voyager-1-reaches-a-light-day-away-from-earth/a-79961817?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>What has changed in James Bond films over the decades</h3>
+          
+          <p class="blurb">In 1962, a martini-drinking womanizer saved the world for the first time in &#34;Dr. No.&#34; As Robert Pattinson takes on the role of 007, here&#39;s how the films evolved.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Nov 16, 17:07</span>
+            <a class="read-more" href="https://www.dw.com/en/what-has-changed-in-james-bond-films-over-the-decades/a-63332001?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+      </div>
+      
+    </section>
+    
+    <section class="section-block" id="section-7">
+      <div class="section-header">
+        <h2>Local &amp; Regional</h2>
+        <div class="rule-line"></div>
+        <span class="item-count">7 articles</span>
+      </div>
+
+      
+      <div class="articles-grid">
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">The Local Germany</div>
+          <h3>Germans hold mass protests against far right</h3>
+          
+          <p class="blurb">Tens of thousands of Germans protested nationwide Saturday against the far right, days after it took power for the first time since World War II by winning control of the Saxony-Anhalt state government.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 13, 01:27</span>
+            <a class="read-more" href="https://www.thelocal.de/20261213/germans-hold-mass-protests-against-far-right" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (Germany)</div>
+          <h3>Homeless EU citizens in Germany face deportation push</h3>
+          
+          <p class="blurb">The number of homeless people continues to rise in Germany’s two biggest cities, Hamburg and Berlin. Migrants from within the EU are disproportionately represented among the people forced to sleep on Germany&#39;s streets.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 12, 14:56</span>
+            <a class="read-more" href="https://www.dw.com/en/homeless-eu-citizens-in-germany-face-deportation-push/a-80204424?maca=en-rss-en-ger-1023-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Jewish voices sound alarm as far-right AfD takes power in German state</h3>
+          
+          <p class="blurb">Jews in Germany have reacted to the Alternative for Germany&#39;s rise to power in Saxony-Anhalt with mounting concern, dwindling confidence and cynicism.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 10, 15:11</span>
+            <a class="read-more" href="https://www.dw.com/en/jewish-voices-sound-alarm-as-far-right-afd-takes-power-in-german-state/a-80191629?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Germany news: Far-right state premier makes Berlin debut</h3>
+          
+          <p class="blurb">State premiers, including the new far-right leader of Saxony-Anhalt, are to meet today with the chancellor. And a survey shows that many young people in Germany feel unheard by politicians.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 10, 08:37</span>
+            <a class="read-more" href="https://www.dw.com/en/germany-news-far-right-state-premier-makes-berlin-debut/live-80186628?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Who owns what? Humboldt Forum explores responsibility issues</h3>
+          
+          <p class="blurb">Amid complex restitution debates, Berlin&#39;s Humboldt Forum launches reflections on ownership with its new thematic focus, &#34;Mine. Yours. Ours!?.&#34;</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 08, 14:41</span>
+            <a class="read-more" href="https://www.dw.com/en/who-owns-what-humboldt-forum-explores-responsibility-issues/a-80158150?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Germany news: Steinmeier urges Israel to pursue two-state solution</h3>
+          
+          <p class="blurb">Frank-Walter Steinmeier has renewed his call for a two-state solution during a visit to Israel. The German president is on a tour of the Middle East that also includes stops in Qatar and Jordan.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 05, 08:31</span>
+            <a class="read-more" href="https://www.dw.com/en/germany-news-steinmeier-urges-israel-to-pursue-two-state-solution/live-80147897?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Ford&#39;s long history of car production in Germany comes to an end</h3>
+          
+          <p class="blurb">US automaker Ford built cars in Cologne for nearly 100 years. By June 2028, that will end and Ford will no longer build any cars in Germany. It marks the end of an era and serves as a wake-up call.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 02, 15:17</span>
+            <a class="read-more" href="https://www.dw.com/en/ford-s-long-history-of-car-production-in-germany-comes-to-an-end/a-80118866?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+      </div>
+      
+    </section>
+    
+    <section class="section-block" id="section-8">
+      <div class="section-header">
+        <h2>General News</h2>
+        <div class="rule-line"></div>
+        <span class="item-count">8 articles</span>
+      </div>
+
+      
+      <div class="articles-grid">
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">The Local Germany</div>
+          <h3>TELL US: What are your predictions for life in Germany in 2027?</h3>
+          
+          <p class="blurb">It&#39;s time to gaze into your crystal ball. What do you think life will bring for foreigners in Germany in 2027? We want to hear your thoughts.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 10:31</span>
+            <a class="read-more" href="https://www.thelocal.de/20261214/tell-us-what-are-your-predictions-for-life-in-germany-in-2027" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Dozens feared trapped after deadly coal mine explosion in India</h3>
+          
+          <p class="blurb">A preliminary probe suggests the explosion was due to a methane gas buildup during coal extraction. A 1958 explosion at the same mine left at least 175 people killed.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 10:06</span>
+            <a class="read-more" href="https://www.dw.com/en/dozens-feared-trapped-after-deadly-coal-mine-explosion-in-india/a-80217375?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">The Local Germany</div>
+          <h3>Two killed as Flixbus goes off the road in northern Germany</h3>
+          
+          <p class="blurb">A Flixbus crash on the A24 near Schwerin in Mecklenburg-Western Pomerania killed two people on Sunday. Snow and black ice is forecast for northern and eastern Germany into Tuesday.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 09:22</span>
+            <a class="read-more" href="https://www.thelocal.de/20261214/two-killed-as-flixbus-goes-off-the-road-in-northern-germany" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>India news: Modi arrives in Miami for G20</h3>
+          
+          <p class="blurb">Narendra Modi has reached Miami to attend the G20 summit, which begins Monday. The Indian PM held meetings with leaders of Germany and the UK on the sidelines of the gathering.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 14, 06:27</span>
+            <a class="read-more" href="https://www.dw.com/en/india-news-modi-arrives-in-miami-for-g20/live-80214839?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Roya Karimi: From child bride to top bodybuilder</h3>
+          
+          <p class="blurb">In Afghanistan, Roya Karimi escaped a forced marriage. In Norway, she&#39;s built a new life for herself, encouraging Afghan women to strive for freedom and pursue their dreams.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 07, 15:49</span>
+            <a class="read-more" href="https://www.dw.com/en/roya-karimi-from-child-bride-to-top-bodybuilder/a-80159770?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Germany is desperately seeking its fighter jet of the future</h3>
+          
+          <p class="blurb">Germany&#39;s military needs a new fighter jet. Since plans to develop one with France collapsed earlier this year, Germany has been looking for an alternative. But time is short and the price is high.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 06, 06:10</span>
+            <a class="read-more" href="https://www.dw.com/en/germany-is-desperately-seeking-its-fighter-jet-of-the-future/a-80150799?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>How Monet invites us to slow down and enjoy the moment</h3>
+          
+          <p class="blurb">A century after the death of the &#34;Father of Impressionism,&#34; Monet&#39;s work still has plenty to teach us. He, too, lived in changing times.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 03, 14:05</span>
+            <a class="read-more" href="https://www.dw.com/en/how-monet-invites-us-to-slow-down-and-enjoy-the-moment/a-80051011?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="article-card germany-priority">
+          <div class="source-label">Deutsche Welle (All)</div>
+          <h3>Warren Buffett: Oracle of Omaha dies</h3>
+          
+          <p class="blurb">US business magnate Warren Buffett was one of the world&#39;s most successful investors. His fans loved him for his inspiring quotes and fondly called him the &#34;Oracle of Omaha.&#34; Buffett died at the age of 96.</p>
+          
+          <div class="card-footer">
+            <span class="pub-time">Dec 02, 00:26</span>
+            <a class="read-more" href="https://www.dw.com/en/warren-buffett-oracle-of-omaha-dies/a-80112770?maca=en-rss-en-all-1573-rdf" target="_blank" rel="noopener">Read &rarr;</a>
+          </div>
+        </article>
+        
+      </div>
+      
+    </section>
+    
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <div class="footer-title">Germany Daily</div>
+      <p>
+        Content sourced exclusively from RSS feed metadata. All original articles remain the property of their respective publishers.<br />
+        RSS syndication is an open standard; aggregation is its intended purpose. No article body content was fetched or reproduced.<br />
+        Links open the original article on the publisher&rsquo;s website.
+      </p>
+    </div>
+    <div class="sources">
+      <strong>Sources</strong><br />
+      Deutsche Welle<br />
+      The Local Germany<br />
+      The Guardian<br />
+      BBC Europe
+    </div>
+  </footer>
+
+</body>
+</html>
